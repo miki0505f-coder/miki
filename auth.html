@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mxness - Login or Register</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-box { max-width: 400px; margin: 40px auto; padding: 20px; }
+    .auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .auth-tabs button { flex: 1; padding: 10px; cursor: pointer; }
+    .auth-box label { display: block; margin-top: 12px; }
+    .auth-box input { width: 100%; padding: 10px; box-sizing: border-box; }
+    .auth-box .submit-btn { width: 100%; margin-top: 20px; padding: 12px; cursor: pointer; }
+    #message { margin-top: 15px; font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="auth-box">
+    <h1>mxness</h1>
+
+    <div class="auth-tabs">
+      <button type="button" id="tab-login">Login</button>
+      <button type="button" id="tab-register">Register</button>
+    </div>
+
+    <form id="login-form">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" required>
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" required>
+      <button type="submit" class="submit-btn">Login</button>
+    </form>
+
+    <form id="register-form" class="hidden">
+      <label for="reg-name">Name</label>
+      <input type="text" id="reg-name" required>
+      <label for="reg-email">Email</label>
+      <input type="email" id="reg-email" required>
+      <label for="reg-whatsapp">WhatsApp number</label>
+      <input type="text" id="reg-whatsapp" required>
+      <label for="reg-password">Password (at least 6 characters)</label>
+      <input type="password" id="reg-password" minlength="6" required>
+      <button type="submit" class="submit-btn">Create account</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    const loginForm = document.getElementById("login-form");
+    const registerForm = document.getElementById("register-form");
+    const message = document.getElementById("message");
+
+    function showTab(which) {
+      message.textContent = "";
+      if (which === "login") {
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+      } else {
+        registerForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("tab-login").addEventListener("click", function () {
+      showTab("login");
+    });
+    document.getElementById("tab-register").addEventListener("click", function () {
+      showTab("register");
+    });
+
+    registerForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      message.textContent = "Creating your account...";
+
+      const result = await supabaseClient.auth.signUp({
+        email: document.getElementById("reg-email").value,
+        password: document.getElementById("reg-password").value,
+        options: {
+          data: {
+            name: document.getElementById("reg-name").value,
+            whatsapp: document.getElementById("reg-whatsapp").value
+          }
+        }
+      });
+
+      if (result.error) {
+        message.textContent = "Error: " + result.error.message;
+        return;
+      }
+
+      message.textContent = "Account created! You can now log in.";
+      showTab("login");
+      message.textContent = "Account created! You can now log in.";
+    });
+
+    loginForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      message.textContent = "Logging in...";
+
+      const result = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById("login-email").value,
+        password: document.getElementById("login-password").value
+      });
+
+      if (result.error) {
+        message.textContent = "Error: " + result.error.message;
+        return;
+      }
+
+      message.textContent = "Logged in successfully!";
+    });
+  </script>
+</body>
+</html>
