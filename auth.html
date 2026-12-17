@@ -3,22 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>mxness - Login or Register</title>
+  <title>Amxness - Login or Register</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .auth-box { max-width: 400px; margin: 40px auto; padding: 20px; }
-    .auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-    .auth-tabs button { flex: 1; padding: 10px; cursor: pointer; }
-    .auth-box label { display: block; margin-top: 12px; }
-    .auth-box input { width: 100%; padding: 10px; box-sizing: border-box; }
-    .auth-box .submit-btn { width: 100%; margin-top: 20px; padding: 12px; cursor: pointer; }
-    #message { margin-top: 15px; font-weight: bold; }
-    .hidden { display: none; }
-  </style>
 </head>
-<body>
+<body class="auth-page">
   <div class="auth-box">
-    <h1>mxness</h1>
+    <div class="brand">AMX<span>NESS</span></div>
 
     <div class="auth-tabs">
       <button type="button" id="tab-login">Login</button>
@@ -93,7 +83,6 @@
         return;
       }
 
-      message.textContent = "Account created! You can now log in.";
       showTab("login");
       message.textContent = "Account created! You can now log in.";
     });
