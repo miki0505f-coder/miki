@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amxness | eFootball Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hidden { display: none; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
+    .top-bar .brand { font-size: 24px; font-weight: bold; }
+    .top-bar .user-area { display: flex; align-items: center; gap: 10px; }
+    .top-bar button { padding: 8px 14px; cursor: pointer; }
+    .content { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+    .empty-box { margin-top: 20px; padding: 30px; text-align: center; border: 1px dashed #888; }
+  </style>
+</head>
+<body>
+  <p id="loading" style="padding: 20px;">Loading...</p>
+
+  <div id="app" class="hidden">
+    <div class="top-bar">
+      <div class="brand">AMXNESS</div>
+      <div class="user-area">
+        <span id="user-email"></span>
+        <button type="button" id="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1>Marketplace</h1>
+      <p>Browse eFootball accounts listed for sale.</p>
+      <div class="empty-box">
+        <p>No listings yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    async function startPage() {
+      const result = await supabaseClient.auth.getSession();
+      const session = result.data.session;
+
+      if (!session) {
+        window.location.href = "auth.html";
+        return;
+      }
+
+      document.getElementById("user-email").textContent = session.user.email;
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", async function () {
+      await supabaseClient.auth.signOut();
+      window.location.href = "auth.html";
+    });
+
+    startPage();
+  </script>
+</body>
+</html>
