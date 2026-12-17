@@ -5,35 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amxness | eFootball Marketplace</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .hidden { display: none; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
-    .top-bar .brand { font-size: 24px; font-weight: bold; }
-    .top-bar .user-area { display: flex; align-items: center; gap: 10px; }
-    .top-bar button { padding: 8px 14px; cursor: pointer; }
-    .content { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-    .empty-box { margin-top: 20px; padding: 30px; text-align: center; border: 1px dashed #888; }
-  </style>
 </head>
 <body>
-  <p id="loading" style="padding: 20px;">Loading...</p>
+  <p id="loading" class="loading">Loading...</p>
 
   <div id="app" class="hidden">
-    <div class="top-bar">
-      <div class="brand">AMXNESS</div>
+    <header class="site-header">
+      <div class="brand">AMX<span>NESS</span></div>
+      <nav class="nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#marketplace" class="nav-link">Marketplace</a>
+      </nav>
       <div class="user-area">
-        <span id="user-email"></span>
-        <button type="button" id="logout-btn">Logout</button>
+        <span id="user-email" class="user-email"></span>
+        <button type="button" id="logout-btn" class="btn btn-outline">Logout</button>
       </div>
-    </div>
+    </header>
 
-    <div class="content">
-      <h1>Marketplace</h1>
-      <p>Browse eFootball accounts listed for sale.</p>
-      <div class="empty-box">
-        <p>No listings yet.</p>
-      </div>
-    </div>
+    <main class="container">
+      <section id="home" class="hero">
+        <p class="eyebrow">Ethiopia's eFootball marketplace</p>
+        <h1>Find your next <span>dream team.</span></h1>
+        <p>Buy and sell eFootball accounts through one organized marketplace. Browse teams and contact the seller.</p>
+        <a href="#marketplace" class="btn btn-gold">Explore accounts</a>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">Start here</p>
+        <h2>How Amxness works</h2>
+        <div class="cards">
+          <div class="card">
+            <p class="step">01 &middot; SELLER</p>
+            <h3>List your team</h3>
+            <p>Add team photos and your price. An admin checks the account before it is approved.</p>
+          </div>
+          <div class="card">
+            <p class="step">02 &middot; BUYER</p>
+            <h3>Choose a team</h3>
+            <p>Browse the listings and contact the seller when you find a team you like.</p>
+          </div>
+          <div class="card">
+            <p class="step">03 &middot; AMXNESS</p>
+            <h3>Admin support</h3>
+            <p>An admin reviews every listing and helps both sides finish the sale.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="marketplace" class="section">
+        <p class="eyebrow">Available teams</p>
+        <h2>Marketplace</h2>
+        <p class="sub">Browse eFootball accounts listed for sale.</p>
+        <div class="empty-box">No listings yet.</div>
+      </section>
+    </main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
